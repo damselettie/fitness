@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlan | Twój Brutalny Tracker Formy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">FIT<span class="highlight">PLAN</span></h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" id="hero-section">
+            <h2>Zbuduj formę z charakterem.</h2>
+            <p>Bez zbędnego gadania. Podaj dane, zgarnij plan, odklikuj zadania i jedziesz z tym.</p>
+        </section>
+
+        <section id="form-section" class="card">
+            <form id="generator-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="gender">Płeć</label>
+                        <select id="gender" required>
+                            <option value="">Wybierz...</option>
+                            <option value="male">Mężczyzna</option>
+                            <option value="female">Kobieta</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Wiek (lata)</label>
+                        <input type="number" id="age" min="15" max="100" placeholder="np. 28" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Waga (kg)</label>
+                        <input type="number" id="weight" min="40" max="250" step="0.1" placeholder="np. 75" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Wzrost (cm)</label>
+                        <input type="number" id="height" min="140" max="220" placeholder="np. 180" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goal">Twój Cel</label>
+                        <select id="goal" required>
+                            <option value="">Wybierz...</option>
+                            <option value="lose">Redukcja (chcę schudnąć)</option>
+                            <option value="maintain">Utrzymanie wagi (zdrowy tryb życia)</option>
+                            <option value="gain">Budowa masy (chcę przytyć/zbudować mięśnie)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="diet">Preferencje żywieniowe</label>
+                        <select id="diet" required>
+                            <option value="standard">Standardowa</option>
+                            <option value="vegetarian">Wegetariańska</option>
+                            <option value="vegan">Wegańska</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="experience">Poziom zaawansowania (trening)</label>
+                        <select id="experience" required>
+                            <option value="beginner">Początkujący (dopiero zaczynam)</option>
+                            <option value="intermediate">Średniozaawansowany (ćwiczę regularnie)</option>
+                            <option value="advanced">Zaawansowany (duże doświadczenie)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="submit-btn" aria-label="Generuj plan">GENERUJ PLAN</button>
+                </div>
+            </form>
+        </section>
+
+        
+        <div id="loader" class="loader-container hidden">
+            <div class="spinner"></div>
+            <h2>MIELĘ DANE...</h2>
+        </div>
+
+        <section id="results-section" class="hidden">
+            <div class="summary-card">
+                <h3>Cel Dnia</h3>
+                <div class="calories-highlight">
+                    <span id="result-calories">0</span> kcal
+                </div>
+                <div class="macro-text" id="result-macro">Białko: 0g | Węgle: 0g | Tłuszcze: 0g</div>
+                <div class="bmi-badge" id="bmi-result">BMI: 0 (Norma)</div>
+            </div>
+
+            <div class="tracking-panel">
+                <div class="calories-left-card">
+                    <h3>Pozostało kalorii: <span id="calories-left" class="highlight">0</span> kcal</h3>
+                    <progress id="calories-progress" value="0" max="2400"></progress>
+                </div>
+            </div>
+
+            <div class="plan-grid">
+                <div class="plan-card diet-card">
+                    <h3>🍽️ Jadłospis (Odklikuj!)</h3>
+                    <div id="diet-content" class="content-list checkable-list">
+                    </div>
+                </div>
+
+                <div class="plan-card custom-food-card">
+                    <h3>🍔 Zjedzone dodatkowo</h3>
+                    <form id="custom-food-form" class="custom-form">
+                        <input type="text" id="food-name" placeholder="Coś zjadł?" required>
+                        <input type="number" id="food-cals" placeholder="Kcal" required>
+                        <button type="submit" class="btn-primary">DODAJ</button>
+                    </form>
+                    <ul id="custom-food-list" class="tracker-list">
+                    </ul>
+                </div>
+            </div>
+
+            <div class="plan-grid">
+                <div class="plan-card workout-card">
+                    <h3>💪 Trening</h3>
+                    <div id="workout-content" class="content-list checkable-list">
+                    </div>
+                </div>
+
+                <div class="plan-card custom-activity-card">
+                    <h3>👟 Aktywność i Kroki</h3>
+                    <div class="steps-tracker">
+                        <label>Kroki: <span id="steps-display">0</span> / 10000</label>
+                        <input type="range" id="steps-input" min="0" max="20000" step="100" value="0">
+                    </div>
+                    <form id="custom-activity-form" class="custom-form" style="margin-top: 15px;">
+                        <input type="text" id="activity-name" placeholder="Inny trening?" required>
+                        <input type="number" id="activity-cals" placeholder="Spalone Kcal" required>
+                        <button type="submit" class="btn-primary">DODAJ</button>
+                    </form>
+                    <ul id="custom-activity-list" class="tracker-list">
+                    </ul>
+                </div>
+            </div>
+
+            <div class="plan-card water-card">
+                <h3>💧 Nawodnienie (Kliknij by wypić)</h3>
+                <div class="water-tracker" id="water-tracker">
+                </div>
+            </div>
+            
+            <div class="form-actions reset-actions">
+                <button type="button" class="btn-secondary" id="reset-btn">TWARDY RESET (Usuń postępy)</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FITPLAN. RÓŻOWY, SUROWY I NIE-AI.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
